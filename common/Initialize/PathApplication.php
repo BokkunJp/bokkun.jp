@@ -8,14 +8,14 @@ class PathApplication {
     private ?string $key;
     private array $data;
     private string|\Path $tmp;
-    private string $sepalator;
+    private string $separator;
 
-    function __construct(string $firstKey, string $path, string $sepalator = '/')
+    function __construct(string $firstKey, string $path, string $separator = '/')
     {
         $this->key = $firstKey;
-        $this->data[$this->key] = new \Path($path, $sepalator);
+        $this->data[$this->key] = new \Path($path, $separator);
         $this->tmp = $this->data[$this->key];
-        $this->sepalator = $sepalator;
+        $this->separator = $separator;
     }
 
     public function set(string $key, string|\Path $data = ''): void
@@ -28,7 +28,7 @@ class PathApplication {
         if ($data instanceof \Path) {
             $this->data[$this->key] = clone $data;
         } else {
-            $this->data[$this->key] = new \Path($data, $this->sepalator);
+            $this->data[$this->key] = new \Path($data, $this->separator);
         }
 
         $this->tmp = $data;

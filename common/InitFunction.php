@@ -315,7 +315,7 @@ function debugValidate(array $debug, array $debugTrace): array
  */
 function setVendor(): void
 {
-    $allVendorPath = new \PathApplication('plubinDir', PLUGIN_DIR);
+    $allVendorPath = new \PathApplication('pluginDir', PLUGIN_DIR);
     $allVendorPath->setAll(
         [
             'requireFile' => $allVendorPath->get(),
