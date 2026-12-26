@@ -169,7 +169,7 @@ class CSV1_Base
         }
 
         if (preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]$/u", $haystack)) {
-            if (!preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]+\.{$extension}$/", $haystack)) {
+            if (!preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]+\.{$extension}$/u", $haystack)) {
                 $ret = EXTENSION_NONE_TRUE;
             } else {
                 $ret = true;
