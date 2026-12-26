@@ -219,10 +219,10 @@ class CSV1_Base
      * 入力値が数字かどうかチェックする。
      * (配列が入力された場合は各要素について同様にチェックする)
      *
-     * @param [type] $data
-     * @return array|boolean
+     * @param mixed $data
+     * @return array|bool|null
      */
-    protected function validateNumber($data):array|bool
+    protected function validateNumber(mixed $data):array|bool|null
     {
         if (is_array($data)) {
             $ret = [];
