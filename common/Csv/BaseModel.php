@@ -143,10 +143,10 @@ class CSV1_Base
      * 名称チェック
      *
      * @param string $haystack
-     * @param string $extensiton
+     * @param string $extension
      * @return boolean|integer
      */
-    protected function validateName($haystack, $extensiton = 'csv'): bool|int
+    protected function validateName($haystack, $extension = 'csv'): bool|int
     {
         $ret = true;
 
@@ -172,7 +172,7 @@ class CSV1_Base
         mb_regex_encoding('UTF-8');
 
         if (preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]$/", $haystack)) {
-            if (!preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]+\.{$extensiton}$/", $haystack)) {
+            if (!preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]+\.{$extension}$/", $haystack)) {
                 $ret = EXTENSION_NONE_TRUE;
             } else {
                 $ret = true;
