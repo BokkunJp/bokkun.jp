@@ -92,7 +92,7 @@ register_shutdown_function(function () {
  *
  * @param string $target
  * @param string $src
- * @@param string $separator
+ * @param string $separator
  *
  * @return string
  */
