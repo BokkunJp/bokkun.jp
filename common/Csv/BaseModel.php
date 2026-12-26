@@ -143,10 +143,10 @@ class CSV1_Base
      * 名称チェック
      *
      * @param string $haystack
-     * @param string $extensiton
+     * @param string $extension
      * @return boolean|integer
      */
-    protected function validateName($haystack, $extensiton = 'csv'): bool|int
+    protected function validateName($haystack, $extension = 'csv'): bool|int
     {
         $ret = true;
 
@@ -168,11 +168,8 @@ class CSV1_Base
             $ret = false;
         }
 
-        // a-z, A-Z, 0-9, 日本語のみをファイル名に用いることができるとする (特殊文字は不可)
-        mb_regex_encoding('UTF-8');
-
-        if (preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]$/", $haystack)) {
-            if (!preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]+\.{$extensiton}$/", $haystack)) {
+        if (preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]$/u", $haystack)) {
+            if (!preg_match("/[a-zA-Z0-9-_-ぁ-んァ-ヶー一-龠]+\.{$extension}$/", $haystack)) {
                 $ret = EXTENSION_NONE_TRUE;
             } else {
                 $ret = true;
@@ -222,10 +219,10 @@ class CSV1_Base
      * 入力値が数字かどうかチェックする。
      * (配列が入力された場合は各要素について同様にチェックする)
      *
-     * @param [type] $data
-     * @return array|boolean
+     * @param mixed $data
+     * @return array|bool|null
      */
-    protected function validateNumber($data):array|bool
+    protected function validateNumber(mixed $data):array|bool|null
     {
         if (is_array($data)) {
             $ret = [];
